@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 from C3_Coding_attention_mechanism.p2_implementing_self_attention_with_trainable_weights import d_in, d_out
+from C3_Coding_attention_mechanism.p2_implementing_self_attention_with_trainable_weights import inputs
 
 class SelfAttention_v1(nn.Module):
     def __init__(self, d_in, d_out):
