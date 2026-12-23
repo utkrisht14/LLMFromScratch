@@ -47,3 +47,8 @@ print(masked)
 # Now all we need to do is apply the softmax function to these masked results, and we are done
 attn_weights = torch.softmax(masked / keys.shape[-1]**0.5, dim=1)
 print(attn_weights)
+
+
+# Two inputs with six tokens each; each token has embedding dimension 3.
+batch = torch.stack((inputs, inputs), dim=0)
+print(batch.shape)
