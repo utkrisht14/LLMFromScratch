@@ -1,9 +1,9 @@
 import torch
 import torch.nn as nn
 
-from C3_Coding_attention_mechanism.p5_causal_attention import queries, batch
+from C3_Coding_attention_mechanism.p5_causal_attention import batch
 from C3_Coding_attention_mechanism.p2_implementing_self_attention_with_trainable_weights import d_in, d_out
-# from C3_Coding_attention_mechanism.p5_causal_attention import context_length
+
 
 
 class CausalAttention(nn.Module):
