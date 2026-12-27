@@ -1,6 +1,6 @@
 from C2_Working_with_text_data.p3_Byte_pair_encoding import tokenizer
 
-with open("the-verdict.txt", "r", encoding="utf-8") as f:
+with open("../the-verdict.txt", "r", encoding="utf-8") as f:
     raw_text = f.read()
 
 enc_text = tokenizer.encode(raw_text)

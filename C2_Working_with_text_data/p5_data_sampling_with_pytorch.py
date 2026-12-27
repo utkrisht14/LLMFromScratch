@@ -54,7 +54,7 @@ def create_dataloader_v1(
 
 # Let’s test the dataloader with a batch size of 1 for an LLM with a context size of 4 to
 # develop an intuition of how the GPTDatasetV1 class
-with open("the-verdict.txt", "r", encoding="utf-8") as f:
+with open("../the-verdict.txt", "r", encoding="utf-8") as f:
     raw_text = f.read()
 
 dataloader = create_dataloader_v1(
