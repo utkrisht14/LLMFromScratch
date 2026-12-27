@@ -1,15 +1,16 @@
 import torch
 
-from C4_Implementing_GPT_model_from_scratch.p7_gpt_model_architecture_implementation import GPTModel
 from C5_pretraining_to_unlabel_data.p3_calculating_training_and_validation_losses import (
                                                                 calc_loss_batch, calc_loss_loader)
 from C5_pretraining_to_unlabel_data.p1_using_gpt_to_generate_text import (text_to_token_ids,
                                                                         token_ids_to_text)
+from C4_Implementing_GPT_model_from_scratch.p8_function_gpt_model_generate_text import generate_text_simple
+
 
 
 # First we will build some helper functions like evaluate_model and generate_and_print_sample
 
-def evaluate_model(model, train_loader, val_loader, eval_iter, device):
+def evaluate_model(model, train_loader, val_loader, device, eval_iter):
     model.eval()
     with torch.no_grad():
         train_loss = calc_loss_loader(
@@ -26,7 +27,7 @@ def generate_and_print_sample(model, tokenizer, device, start_context):
     context_size = model.pos_emb.weight.shape[0]
     encoded = text_to_token_ids(start_context, tokenizer).to(device)
     with torch.no_grad():
-        token_ids = model.generate_text_simple(
+        token_ids = generate_text_simple(
             model=model, idx=encoded, max_new_tokens=100, context_size=context_size
         )
     decoded_text = token_ids_to_text(token_ids, tokenizer)
@@ -46,7 +47,7 @@ def train_model_simple(model, train_loader, val_loader, optimizer, device, num_e
             loss = calc_loss_batch(input_batch, target_batch, model, device)
             loss.backward()
             optimizer.step()
-            tokens_seen += input_batch.numel(1)
+            tokens_seen += input_batch.numel()
             global_step += 1
 
             if global_step % eval_freq == 0:
