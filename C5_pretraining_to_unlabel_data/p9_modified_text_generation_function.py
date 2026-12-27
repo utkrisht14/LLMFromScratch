@@ -65,3 +65,30 @@ token_ids = generate(
     temperature=1.4
 )
 print("Output text:\n", token_ids_to_text(token_ids, tokenizer))
+
+# torch.save(model.state_dict(), "model.pth")
+# model = GPTModel(GPT_CONFIG_124M)
+# model.load_state_dict(torch.load("model.pth", map_location="device"))
+# model.eval()
+#
+# #-------------------------------------------------------------------------------------------------------------
+# # Adaptive optimizers such as AdamW store additional parameters for each model
+# # weight. AdamW uses historical data to adjust learning rates for each model parameter
+# # dynamically. Without it, the optimizer resets, and the model may learn suboptimally
+# # or even fail to converge properly, which means it will lose the ability to generate coherent text. Using torch.save,
+# # we can save both the model and optimizer state_dict contents
+# #-------------------------------------------------------------------------------------------------------------
+#
+# device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+# optimizer = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=0.1)
+#
+# torch.save({
+#     "model_state_dict": model.state_dict(),
+#     "optimizer_state_dict": optimizer.state_dict()
+# })
+#
+# checkpoint = torch.load("model_and_optimizer.pth", map_location=device)
+# model = GPTModel(GPT_CONFIG_124M)
+# model.load_state_dict(checkpoint["model_state_dict"])
+# optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+# model.train();
