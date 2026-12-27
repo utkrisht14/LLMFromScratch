@@ -27,7 +27,7 @@ class TransformerBlock(nn.Module):
         shortcut = x  # Save the input for shortcut connection
         x = self.norm1(x)
         x = self.attn(x)
-        x = self.drop_shortcut(x) + shortcut
+        x = self.drop_shortcut(x)
         x = x + shortcut # Add the original input back to the output
 
         shortcut = x
