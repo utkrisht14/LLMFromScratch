@@ -8,47 +8,47 @@ from C5_pretraining_to_unlabel_data.p3_calculating_training_and_validation_losse
 )
 from C5_pretraining_to_unlabel_data.p6_plotting_loss_function import plot_losses
 
-GPT_CONFIG_124M = GPT_CONFIG_124M.copy()
-GPT_CONFIG_124M["context_length"] = 256
+from pathlib import Path
 
-# Select GPU if available
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+if __name__ == "__main__":
 
-print("Using device:", device)
+    GPT_CONFIG_124M = GPT_CONFIG_124M.copy()
+    GPT_CONFIG_124M["context_length"] = 256
 
-if torch.cuda.is_available():
-    print("GPU:", torch.cuda.get_device_name(0))
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
 
-torch.manual_seed(123)
+    torch.manual_seed(123)
 
-# Move the entire model to GPU
-model = GPTModel(GPT_CONFIG_124M).to(device)
+    model = GPTModel(GPT_CONFIG_124M).to(device)
 
-# Verify model location
-print("Model device:", next(model.parameters()).device)
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=1e-4, weight_decay=0.1
+    )
 
-# Initialize optimizer after moving model to GPU
-optimizer = torch.optim.AdamW(
-    model.parameters(), lr=1e-4, weight_decay=0.1
-)
+    num_epochs = 10
 
-num_epochs = 10
+    train_losses, val_losses, tokens_seen = train_model_simple(
+        model, train_loader, val_loader, optimizer, device,
+        num_epochs=num_epochs,
+        eval_freq=5,
+        eval_iter=5,
+        start_context="Every effort moves you",
+        tokenizer=tokenizer
+    )
 
-train_losses, val_losses, tokens_seen = train_model_simple(
-    model, train_loader, val_loader, optimizer, device,
-    num_epochs=num_epochs,
-    eval_freq=5,
-    eval_iter=5,
-    start_context="Every effort moves you",
-    tokenizer=tokenizer
-)
+    # Save the trained model weights before plotting
+    model_path = Path(__file__).with_name("gpt_model.pth")
+    torch.save(model.state_dict(), model_path)
 
-print("\nPlotting the training and validation loss curves:\n")
+    print("Model saved successfully")
 
-epochs_tensor = torch.linspace(0, num_epochs, len(train_losses))
+    epochs_tensor = torch.linspace(
+        0, num_epochs, len(train_losses)
+    )
 
-# Convert GPU scalar tensors to Python floats
-train_losses = [float(loss) for loss in train_losses]
-val_losses = [float(loss) for loss in val_losses]
+    plot_losses(
+        epochs_tensor, tokens_seen, train_losses, val_losses
+    )
 
-plot_losses(epochs_tensor, tokens_seen, train_losses, val_losses)
